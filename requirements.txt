@@ -1,0 +1,6 @@
+Django
+Pillow
+python-decouple
+reportlab==3.6.13
+openpyxl
+xlsxwriter
