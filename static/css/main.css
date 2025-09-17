@@ -1,0 +1,348 @@
+/* Propty - Custom CSS with Purple Theme */
+
+:root {
+    --purple-primary: #6f42c1;
+    --purple-secondary: #8b5cf6;
+    --purple-light: #e9d5ff;
+    --purple-dark: #4c1d95;
+    --whatsapp-green: #25d366;
+}
+
+body {
+    padding-top: 76px;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* Purple Theme */
+.bg-purple {
+    background-color: var(--purple-primary) !important;
+}
+
+.text-purple {
+    color: var(--purple-primary) !important;
+}
+
+.btn-purple {
+    background-color: var(--purple-primary);
+    border-color: var(--purple-primary);
+    color: white;
+}
+
+.btn-purple:hover {
+    background-color: var(--purple-dark);
+    border-color: var(--purple-dark);
+    color: white;
+}
+
+.btn-outline-purple {
+    color: var(--purple-primary);
+    border-color: var(--purple-primary);
+}
+
+.btn-outline-purple:hover {
+    background-color: var(--purple-primary);
+    border-color: var(--purple-primary);
+    color: white;
+}
+
+/* Navigation */
+.navbar-brand {
+    font-size: 1.5rem;
+}
+
+.navbar-dark .navbar-nav .nav-link {
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.navbar-dark .navbar-nav .nav-link:hover {
+    color: white;
+}
+
+/* Hero Section */
+.hero {
+    background: linear-gradient(135deg, var(--purple-primary), var(--purple-secondary));
+    color: white;
+    padding: 100px 0;
+}
+
+.hero h1 {
+    font-size: 3.5rem;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+}
+
+.hero p {
+    font-size: 1.2rem;
+    margin-bottom: 2rem;
+}
+
+/* Property Cards */
+.property-card {
+    border: none;
+    border-radius: 15px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    overflow: hidden;
+}
+
+.property-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.property-card img {
+    height: 200px;
+    object-fit: cover;
+    width: 100%;
+}
+
+.property-price {
+    color: var(--purple-primary);
+    font-weight: 700;
+    font-size: 1.3rem;
+}
+
+.property-features {
+    font-size: 0.9rem;
+    color: #6c757d;
+}
+
+.property-features i {
+    color: var(--purple-primary);
+    margin-right: 5px;
+}
+
+/* Category Cards */
+.category-card {
+    border: none;
+    border-radius: 15px;
+    background: linear-gradient(135deg, var(--purple-light), #f8f9fa);
+    transition: all 0.3s ease;
+    text-decoration: none;
+    color: inherit;
+}
+
+.category-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px rgba(111, 66, 193, 0.2);
+    color: inherit;
+    text-decoration: none;
+}
+
+.category-icon {
+    font-size: 3rem;
+    color: var(--purple-primary);
+    margin-bottom: 1rem;
+}
+
+/* WhatsApp Floating Buttons */
+.whatsapp-floating {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 1000;
+}
+
+.whatsapp-main-btn {
+    width: 60px;
+    height: 60px;
+    background-color: var(--whatsapp-green);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(37, 211, 102, 0.4);
+    transition: all 0.3s ease;
+    margin-bottom: 10px;
+}
+
+.whatsapp-main-btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 6px 20px rgba(37, 211, 102, 0.6);
+}
+
+.whatsapp-main-btn i {
+    color: white;
+    font-size: 1.5rem;
+}
+
+.whatsapp-options {
+    display: none;
+    flex-direction: column-reverse;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.whatsapp-options.show {
+    display: flex;
+    animation: fadeInUp 0.3s ease;
+}
+
+.whatsapp-btn {
+    display: flex;
+    align-items: center;
+    background-color: var(--whatsapp-green);
+    color: white;
+    padding: 12px 16px;
+    border-radius: 25px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 8px rgba(37, 211, 102, 0.3);
+    white-space: nowrap;
+}
+
+.whatsapp-btn:hover {
+    background-color: #20ba5a;
+    color: white;
+    text-decoration: none;
+    transform: translateX(-5px);
+}
+
+.whatsapp-btn i {
+    margin-right: 8px;
+    font-size: 1.2rem;
+}
+
+/* Animations */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Search Form */
+.search-form {
+    background: white;
+    border-radius: 15px;
+    padding: 2rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    margin-top: -50px;
+    position: relative;
+    z-index: 10;
+}
+
+/* Form Styles */
+.form-control:focus {
+    border-color: var(--purple-primary);
+    box-shadow: 0 0 0 0.2rem rgba(111, 66, 193, 0.25);
+}
+
+.form-select:focus {
+    border-color: var(--purple-primary);
+    box-shadow: 0 0 0 0.2rem rgba(111, 66, 193, 0.25);
+}
+
+/* Featured Badge */
+.featured-badge {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background-color: var(--purple-primary);
+    color: white;
+    padding: 5px 10px;
+    border-radius: 15px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+/* Status Badges */
+.status-badge {
+    font-size: 0.8rem;
+    padding: 4px 8px;
+}
+
+.status-disponible {
+    background-color: #198754;
+}
+
+.status-vendido {
+    background-color: #dc3545;
+}
+
+.status-reservado {
+    background-color: #fd7e14;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .hero h1 {
+        font-size: 2.5rem;
+    }
+
+    .whatsapp-floating {
+        bottom: 15px;
+        right: 15px;
+    }
+
+    .whatsapp-main-btn {
+        width: 50px;
+        height: 50px;
+    }
+
+    .whatsapp-btn {
+        padding: 8px 12px;
+        font-size: 0.9rem;
+    }
+}
+
+/* Dashboard Styles */
+.dashboard-card {
+    border: none;
+    border-radius: 15px;
+    background: linear-gradient(135deg, var(--purple-primary), var(--purple-secondary));
+    color: white;
+}
+
+.dashboard-card .card-body {
+    padding: 2rem;
+}
+
+.dashboard-card h3 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+.dashboard-card p {
+    font-size: 1.1rem;
+    opacity: 0.9;
+}
+
+/* Property Detail */
+.property-gallery img {
+    border-radius: 10px;
+    height: 400px;
+    object-fit: cover;
+}
+
+.property-info {
+    background: #f8f9fa;
+    border-radius: 15px;
+    padding: 2rem;
+}
+
+.feature-list {
+    list-style: none;
+    padding: 0;
+}
+
+.feature-list li {
+    padding: 0.5rem 0;
+    border-bottom: 1px solid #e9ecef;
+}
+
+.feature-list li:last-child {
+    border-bottom: none;
+}
+
+.feature-list i {
+    color: var(--purple-primary);
+    width: 20px;
+    margin-right: 10px;
+}

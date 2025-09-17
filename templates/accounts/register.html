@@ -1,0 +1,109 @@
+{% extends 'base/base.html' %}
+{% load static %}
+
+{% block title %}Registro - Propty{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card border-0 shadow-lg">
+                <div class="card-header bg-purple text-white text-center">
+                    <h3><i class="fas fa-user-plus me-2"></i>Crear Cuenta</h3>
+                    <p class="mb-0">Únete a nuestra plataforma de bienes raíces</p>
+                </div>
+                <div class="card-body p-4">
+                    <form method="post">
+                        {% csrf_token %}
+
+                        {% if form.errors %}
+                            <div class="alert alert-danger">
+                                {% for field, errors in form.errors.items %}
+                                    {% for error in errors %}
+                                        <div>{{ error }}</div>
+                                    {% endfor %}
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Nombre de Usuario *</label>
+                                {{ form.username }}
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Email *</label>
+                                {{ form.email }}
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Nombres *</label>
+                                {{ form.first_name }}
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Apellidos *</label>
+                                {{ form.last_name }}
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Teléfono *</label>
+                                {{ form.phone }}
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Tipo de Usuario *</label>
+                                {{ form.user_type }}
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Contraseña *</label>
+                                {{ form.password1 }}
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Confirmar Contraseña *</label>
+                                {{ form.password2 }}
+                            </div>
+                        </div>
+
+                        <div class="alert alert-info">
+                            <i class="fas fa-info-circle me-2"></i>
+                            <strong>Nota:</strong> Las cuentas deben ser verificadas por nuestro equipo antes de poder publicar propiedades.
+                        </div>
+
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-purple btn-lg">
+                                <i class="fas fa-user-plus me-2"></i>Crear Cuenta
+                            </button>
+                        </div>
+                    </form>
+
+                    <hr class="my-4">
+
+                    <div class="text-center">
+                        <p>¿Ya tienes cuenta?
+                            <a href="{% url 'accounts:login' %}" class="text-purple text-decoration-none">
+                                <strong>Inicia sesión aquí</strong>
+                            </a>
+                        </p>
+                    </div>
+
+                    <div class="text-center mt-4">
+                        <p class="text-muted">¿Necesitas ayuda?</p>
+                        <a href="https://wa.me/573102337052" target="_blank" class="btn btn-outline-success me-2">
+                            <i class="fab fa-whatsapp me-2"></i>WhatsApp Ventas
+                        </a>
+                        <a href="https://wa.me/573178874802" target="_blank" class="btn btn-outline-success">
+                            <i class="fab fa-whatsapp me-2"></i>WhatsApp Soporte
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

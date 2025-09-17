@@ -1,0 +1,305 @@
+{% extends 'base/base.html' %}
+{% load static %}
+
+{% block title %}{{ property.title }} - Propty{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <!-- Breadcrumb -->
+    <nav aria-label="breadcrumb" class="mb-4">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="{% url 'home' %}">Inicio</a></li>
+            <li class="breadcrumb-item"><a href="{% url 'properties:property_list' %}">Propiedades</a></li>
+            <li class="breadcrumb-item"><a href="{% url 'properties:category_properties' property.category.slug %}">{{ property.category.name }}</a></li>
+            <li class="breadcrumb-item active">{{ property.title|truncatechars:30 }}</li>
+        </ol>
+    </nav>
+
+    <div class="row">
+        <!-- Main Content -->
+        <div class="col-lg-8">
+            <!-- Image Gallery -->
+            <div class="property-gallery mb-4">
+                {% if images %}
+                    <div id="propertyCarousel" class="carousel slide" data-bs-ride="carousel">
+                        <div class="carousel-inner">
+                            {% for image in images %}
+                            <div class="carousel-item {% if forloop.first %}active{% endif %}">
+                                <img src="{{ image.image.url }}" class="d-block w-100" alt="{{ image.caption|default:property.title }}">
+                            </div>
+                            {% endfor %}
+                        </div>
+                        {% if images|length > 1 %}
+                        <button class="carousel-control-prev" type="button" data-bs-target="#propertyCarousel" data-bs-slide="prev">
+                            <span class="carousel-control-prev-icon"></span>
+                        </button>
+                        <button class="carousel-control-next" type="button" data-bs-target="#propertyCarousel" data-bs-slide="next">
+                            <span class="carousel-control-next-icon"></span>
+                        </button>
+                        {% endif %}
+                    </div>
+
+                    <!-- Thumbnails -->
+                    {% if images|length > 1 %}
+                    <div class="row mt-3">
+                        {% for image in images %}
+                        <div class="col-2">
+                            <img src="{{ image.image.url }}" class="img-fluid rounded gallery-image {% if forloop.first %}active{% endif %}"
+                                 alt="{{ image.caption|default:property.title }}" style="cursor: pointer; height: 60px; object-fit: cover;">
+                        </div>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+                {% else %}
+                    <div class="bg-light d-flex align-items-center justify-content-center rounded" style="height: 400px;">
+                        <i class="fas fa-image text-muted" style="font-size: 4rem;"></i>
+                    </div>
+                {% endif %}
+            </div>
+
+            <!-- Property Details -->
+            <div class="property-info">
+                <h1 class="text-purple">{{ property.title }}</h1>
+
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <h2 class="property-price">${{ property.price|floatformat:0 }}</h2>
+                        {% if property.rental_price %}
+                            <p class="text-muted">Arriendo: ${{ property.rental_price|floatformat:0 }}/mes</p>
+                        {% endif %}
+                    </div>
+                    <div class="col-md-6 text-md-end">
+                        <span class="badge bg-primary me-2">{{ property.category.name }}</span>
+                        <span class="badge bg-info me-2">{{ property.get_transaction_type_display }}</span>
+                        {% if property.is_featured %}
+                            <span class="badge bg-warning">Destacada</span>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <!-- Features -->
+                <div class="row mb-4">
+                    {% if property.bedrooms %}
+                    <div class="col-md-3 col-6 mb-2">
+                        <div class="text-center p-2 bg-light rounded">
+                            <i class="fas fa-bed fa-2x text-purple mb-2"></i>
+                            <p class="mb-0"><strong>{{ property.bedrooms }}</strong><br>Habitaciones</p>
+                        </div>
+                    </div>
+                    {% endif %}
+
+                    {% if property.bathrooms %}
+                    <div class="col-md-3 col-6 mb-2">
+                        <div class="text-center p-2 bg-light rounded">
+                            <i class="fas fa-bath fa-2x text-purple mb-2"></i>
+                            <p class="mb-0"><strong>{{ property.bathrooms }}</strong><br>Baños</p>
+                        </div>
+                    </div>
+                    {% endif %}
+
+                    {% if property.parking_spaces %}
+                    <div class="col-md-3 col-6 mb-2">
+                        <div class="text-center p-2 bg-light rounded">
+                            <i class="fas fa-car fa-2x text-purple mb-2"></i>
+                            <p class="mb-0"><strong>{{ property.parking_spaces }}</strong><br>Parqueaderos</p>
+                        </div>
+                    </div>
+                    {% endif %}
+
+                    {% if property.area_total %}
+                    <div class="col-md-3 col-6 mb-2">
+                        <div class="text-center p-2 bg-light rounded">
+                            <i class="fas fa-ruler-combined fa-2x text-purple mb-2"></i>
+                            <p class="mb-0"><strong>{{ property.area_total }}</strong><br>m² Totales</p>
+                        </div>
+                    </div>
+                    {% endif %}
+                </div>
+
+                <!-- Description -->
+                <div class="mb-4">
+                    <h4 class="text-purple">Descripción</h4>
+                    <p>{{ property.description|linebreaks }}</p>
+                </div>
+
+                <!-- Location -->
+                <div class="mb-4">
+                    <h4 class="text-purple">Ubicación</h4>
+                    <p>
+                        <i class="fas fa-map-marker-alt text-purple me-2"></i>
+                        {{ property.address }}
+                        {% if property.neighborhood %}, {{ property.neighborhood }}{% endif %}
+                        <br>
+                        {{ property.city }}, {{ property.department }}
+                    </p>
+                </div>
+
+                <!-- Additional Details -->
+                {% if property.area_built or property.floors %}
+                <div class="mb-4">
+                    <h4 class="text-purple">Detalles Adicionales</h4>
+                    <ul class="feature-list">
+                        {% if property.area_built %}
+                        <li>
+                            <i class="fas fa-home"></i>
+                            Área construida: {{ property.area_built }} m²
+                        </li>
+                        {% endif %}
+                        {% if property.floors %}
+                        <li>
+                            <i class="fas fa-layer-group"></i>
+                            Pisos: {{ property.floors }}
+                        </li>
+                        {% endif %}
+                    </ul>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Sidebar -->
+        <div class="col-lg-4">
+            <!-- Contact Card -->
+            <div class="card mb-4">
+                <div class="card-header bg-purple text-white">
+                    <h5 class="mb-0">
+                        <i class="fas fa-user me-2"></i>Contactar Propietario
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <p><strong>{{ property.owner.get_full_name|default:property.owner.username }}</strong></p>
+                    {% if property.owner.profile.company_name %}
+                        <p class="text-muted">{{ property.owner.profile.company_name }}</p>
+                    {% endif %}
+
+                    <!-- WhatsApp Buttons -->
+                    <div class="d-grid gap-2 mb-3">
+                        <a href="https://wa.me/573102337052?text=Hola, estoy interesado en la propiedad: {{ property.title }}"
+                           target="_blank" class="btn btn-success">
+                            <i class="fab fa-whatsapp me-2"></i>WhatsApp Ventas
+                        </a>
+                        <a href="https://wa.me/573178874802?text=Hola, necesito información sobre: {{ property.title }}"
+                           target="_blank" class="btn btn-success">
+                            <i class="fab fa-whatsapp me-2"></i>WhatsApp Soporte
+                        </a>
+                    </div>
+
+                    <!-- Inquiry Form -->
+                    <form method="post" action="{% url 'properties:property_inquiry' property.slug %}">
+                        {% csrf_token %}
+                        <div class="mb-3">
+                            <input type="text" name="name" class="form-control" placeholder="Tu nombre" required>
+                        </div>
+                        <div class="mb-3">
+                            <input type="email" name="email" class="form-control" placeholder="Tu email" required>
+                        </div>
+                        <div class="mb-3">
+                            <input type="tel" name="phone" class="form-control" placeholder="Tu teléfono" required>
+                        </div>
+                        <div class="mb-3">
+                            <textarea name="message" class="form-control" rows="3"
+                                      placeholder="Mensaje (opcional)">Estoy interesado en esta propiedad. ¿Podrían contactarme?</textarea>
+                        </div>
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-purple">
+                                <i class="fas fa-envelope me-2"></i>Enviar Consulta
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Property Info -->
+            <div class="card mb-4">
+                <div class="card-header bg-light">
+                    <h6 class="mb-0">Información de la Propiedad</h6>
+                </div>
+                <div class="card-body">
+                    <ul class="list-unstyled">
+                        <li class="mb-2">
+                            <strong>ID:</strong> #{{ property.id }}
+                        </li>
+                        <li class="mb-2">
+                            <strong>Tipo:</strong> {{ property.category.name }}
+                        </li>
+                        <li class="mb-2">
+                            <strong>Estado:</strong>
+                            <span class="badge status-{{ property.status|lower }}">
+                                {{ property.get_status_display }}
+                            </span>
+                        </li>
+                        <li class="mb-2">
+                            <strong>Publicado:</strong> {{ property.created_at|date:"d/m/Y" }}
+                        </li>
+                        <li>
+                            <strong>Actualizado:</strong> {{ property.updated_at|date:"d/m/Y" }}
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Related Properties -->
+    {% if related_properties %}
+    <div class="row mt-5">
+        <div class="col-12">
+            <h3 class="text-purple mb-4">Propiedades Similares</h3>
+            <div class="row">
+                {% for related in related_properties %}
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <div class="property-card card h-100">
+                        {% if related.get_main_image %}
+                            <img src="{{ related.get_main_image }}" class="card-img-top" alt="{{ related.title }}">
+                        {% else %}
+                            <div class="card-img-top bg-light d-flex align-items-center justify-content-center" style="height: 200px;">
+                                <i class="fas fa-image text-muted" style="font-size: 2rem;"></i>
+                            </div>
+                        {% endif %}
+
+                        <div class="card-body">
+                            <h6 class="card-title">{{ related.title|truncatewords:4 }}</h6>
+                            <p class="property-price mb-2">${{ related.price|floatformat:0 }}</p>
+                            <small class="text-muted">
+                                <i class="fas fa-map-marker-alt"></i> {{ related.city }}
+                            </small>
+                            <div class="mt-2">
+                                <a href="{% url 'properties:property_detail' related.slug %}" class="btn btn-outline-purple btn-sm w-100">
+                                    Ver Detalles
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+    {% endif %}
+</div>
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Gallery thumbnails
+    const galleryImages = document.querySelectorAll('.gallery-image');
+    const carousel = document.getElementById('propertyCarousel');
+
+    galleryImages.forEach((img, index) => {
+        img.addEventListener('click', function() {
+            // Remove active class from all thumbnails
+            galleryImages.forEach(thumb => thumb.classList.remove('active'));
+            // Add active class to clicked thumbnail
+            this.classList.add('active');
+
+            // Switch carousel to corresponding slide
+            if (carousel) {
+                const bsCarousel = new bootstrap.Carousel(carousel);
+                bsCarousel.to(index);
+            }
+        });
+    });
+});
+</script>
+{% endblock %}
+{% endblock %}

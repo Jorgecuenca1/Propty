@@ -1,0 +1,208 @@
+{% extends 'base/base.html' %}
+{% load static %}
+
+{% block title %}Propty - Tu plataforma de bienes raíces{% endblock %}
+
+{% block main_class %}{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <h1>Encuentra tu hogar ideal</h1>
+                <p class="lead">Descubre las mejores propiedades en Colombia. Casas, apartamentos, lotes y más.</p>
+                <a href="{% url 'properties:property_list' %}" class="btn btn-light btn-lg me-3">
+                    <i class="fas fa-search me-2"></i>Ver Propiedades
+                </a>
+                <a href="{% url 'accounts:register' %}" class="btn btn-outline-light btn-lg">
+                    <i class="fas fa-plus me-2"></i>Publicar Propiedad
+                </a>
+            </div>
+            <div class="col-lg-6 text-center">
+                <i class="fas fa-home" style="font-size: 8rem; color: rgba(255,255,255,0.3);"></i>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Search Form -->
+<div class="container">
+    <div class="search-form">
+        <form method="GET" action="{% url 'properties:property_list' %}">
+            <div class="row g-3">
+                <div class="col-md-3">
+                    <label class="form-label">Tipo de Propiedad</label>
+                    <select name="category" class="form-select">
+                        <option value="">Todas las categorías</option>
+                        {% for category in categories %}
+                            <option value="{{ category.id }}">{{ category.name }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label">Ciudad</label>
+                    <input type="text" name="city" class="form-control" placeholder="Ej: Bogotá">
+                </div>
+                <div class="col-md-2">
+                    <label class="form-label">Precio Mínimo</label>
+                    <input type="number" name="min_price" class="form-control" placeholder="0">
+                </div>
+                <div class="col-md-2">
+                    <label class="form-label">Precio Máximo</label>
+                    <input type="number" name="max_price" class="form-control" placeholder="Sin límite">
+                </div>
+                <div class="col-md-2">
+                    <label class="form-label">&nbsp;</label>
+                    <button type="submit" class="btn btn-purple w-100">
+                        <i class="fas fa-search me-2"></i>Buscar
+                    </button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Categories Section -->
+<section class="py-5">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="text-purple">Explora por Categorías</h2>
+            <p class="lead">Encuentra el tipo de propiedad que buscas</p>
+        </div>
+
+        <div class="row g-4">
+            {% for category in categories %}
+            <div class="col-md-3 col-sm-6">
+                <a href="{% url 'properties:category_properties' category.slug %}" class="category-card card h-100 text-center p-4">
+                    <div class="card-body">
+                        <div class="category-icon">
+                            <i class="fas fa-{{ category.icon|default:'home' }}"></i>
+                        </div>
+                        <h5 class="card-title">{{ category.name }}</h5>
+                        <p class="card-text text-muted">{{ category.description|truncatewords:10 }}</p>
+                    </div>
+                </a>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Featured Properties -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="text-purple">Propiedades Destacadas</h2>
+            <p class="lead">Las mejores oportunidades del mercado</p>
+        </div>
+
+        <div class="row g-4">
+            {% for property in featured_properties %}
+            <div class="col-lg-4 col-md-6">
+                <div class="property-card card">
+                    {% if property.is_featured %}
+                        <div class="featured-badge">Destacada</div>
+                    {% endif %}
+
+                    {% if property.get_main_image %}
+                        <img src="{{ property.get_main_image }}" class="card-img-top" alt="{{ property.title }}">
+                    {% else %}
+                        <div class="card-img-top bg-light d-flex align-items-center justify-content-center" style="height: 200px;">
+                            <i class="fas fa-image text-muted" style="font-size: 3rem;"></i>
+                        </div>
+                    {% endif %}
+
+                    <div class="card-body">
+                        <h5 class="card-title">{{ property.title }}</h5>
+                        <p class="property-price">${{ property.price|floatformat:0 }}</p>
+                        <p class="card-text text-muted">{{ property.description|truncatewords:15 }}</p>
+
+                        <div class="property-features mb-3">
+                            <span class="me-3">
+                                <i class="fas fa-bed"></i> {{ property.bedrooms }} hab
+                            </span>
+                            <span class="me-3">
+                                <i class="fas fa-bath"></i> {{ property.bathrooms }} baños
+                            </span>
+                            <span>
+                                <i class="fas fa-car"></i> {{ property.parking_spaces }} parq
+                            </span>
+                        </div>
+
+                        <div class="d-flex justify-content-between align-items-center">
+                            <small class="text-muted">
+                                <i class="fas fa-map-marker-alt"></i> {{ property.city }}
+                            </small>
+                            <a href="{% url 'properties:property_detail' property.slug %}" class="btn btn-purple btn-sm">
+                                Ver Detalles
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        <div class="text-center mt-4">
+            <a href="{% url 'properties:property_list' %}" class="btn btn-outline-purple btn-lg">
+                Ver Todas las Propiedades
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Recent Properties -->
+<section class="py-5">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="text-purple">Propiedades Recientes</h2>
+            <p class="lead">Las últimas incorporaciones a nuestro catálogo</p>
+        </div>
+
+        <div class="row g-4">
+            {% for property in recent_properties %}
+            <div class="col-lg-3 col-md-6">
+                <div class="property-card card">
+                    {% if property.get_main_image %}
+                        <img src="{{ property.get_main_image }}" class="card-img-top" alt="{{ property.title }}">
+                    {% else %}
+                        <div class="card-img-top bg-light d-flex align-items-center justify-content-center" style="height: 200px;">
+                            <i class="fas fa-image text-muted" style="font-size: 2rem;"></i>
+                        </div>
+                    {% endif %}
+
+                    <div class="card-body">
+                        <h6 class="card-title">{{ property.title|truncatewords:4 }}</h6>
+                        <p class="property-price mb-2">${{ property.price|floatformat:0 }}</p>
+                        <small class="text-muted">
+                            <i class="fas fa-map-marker-alt"></i> {{ property.city }}
+                        </small>
+                        <div class="mt-2">
+                            <a href="{% url 'properties:property_detail' property.slug %}" class="btn btn-outline-purple btn-sm w-100">
+                                Ver Detalles
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="py-5 bg-purple text-white">
+    <div class="container text-center">
+        <h2>¿Tienes una propiedad para vender o arrendar?</h2>
+        <p class="lead">Únete a nuestra plataforma y llega a miles de compradores potenciales</p>
+        <a href="{% url 'accounts:register' %}" class="btn btn-light btn-lg me-3">
+            <i class="fas fa-user-plus me-2"></i>Registrarse
+        </a>
+        <a href="https://wa.me/573102337052" target="_blank" class="btn btn-outline-light btn-lg">
+            <i class="fab fa-whatsapp me-2"></i>Contactar por WhatsApp
+        </a>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,218 @@
+{% extends 'base/base.html' %}
+{% load static %}
+
+{% block title %}Dashboard - Propty{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <!-- Header -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <h2 class="text-purple">
+                <i class="fas fa-tachometer-alt me-2"></i>Dashboard
+            </h2>
+            <p class="lead">Bienvenido, {{ user.get_full_name|default:user.username }}
+                {% if user.is_verified %}
+                    <span class="badge bg-success">
+                        <i class="fas fa-check-circle me-1"></i>Verificado
+                    </span>
+                {% else %}
+                    <span class="badge bg-warning">
+                        <i class="fas fa-clock me-1"></i>Pendiente Verificación
+                    </span>
+                {% endif %}
+            </p>
+        </div>
+    </div>
+
+    <!-- Verification Alert -->
+    {% if not user.is_verified %}
+    <div class="alert alert-warning alert-dismissible fade show" role="alert">
+        <i class="fas fa-exclamation-triangle me-2"></i>
+        <strong>Cuenta pendiente de verificación.</strong>
+        Para poder publicar propiedades, tu cuenta debe ser verificada por nuestro equipo.
+        <a href="{% url 'accounts:verification_request' %}" class="alert-link">Solicitar verificación</a>
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+    {% endif %}
+
+    <!-- Statistics Cards -->
+    <div class="row mb-4">
+        <div class="col-md-4 mb-3">
+            <div class="dashboard-card card text-white">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <h3>{{ total_properties }}</h3>
+                            <p>Propiedades</p>
+                        </div>
+                        <div class="align-self-center">
+                            <i class="fas fa-home fa-2x"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <div class="card text-white" style="background: linear-gradient(135deg, #28a745, #20c997);">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <h3>{{ total_inquiries }}</h3>
+                            <p>Consultas</p>
+                        </div>
+                        <div class="align-self-center">
+                            <i class="fas fa-envelope fa-2x"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <div class="card text-white" style="background: linear-gradient(135deg, #fd7e14, #e91e63);">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <h3>{{ user.user_type|capfirst }}</h3>
+                            <p>Tipo de Usuario</p>
+                        </div>
+                        <div class="align-self-center">
+                            <i class="fas fa-user fa-2x"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <h4 class="text-purple mb-3">Acciones Rápidas</h4>
+        </div>
+        <div class="col-md-3 mb-3">
+            <a href="{% url 'properties:my_properties' %}" class="card text-decoration-none">
+                <div class="card-body text-center">
+                    <i class="fas fa-list-alt fa-2x text-purple mb-2"></i>
+                    <h6>Mis Propiedades</h6>
+                </div>
+            </a>
+        </div>
+        <div class="col-md-3 mb-3">
+            <a href="{% url 'properties:property_inquiries' %}" class="card text-decoration-none">
+                <div class="card-body text-center">
+                    <i class="fas fa-envelope-open fa-2x text-purple mb-2"></i>
+                    <h6>Ver Consultas</h6>
+                </div>
+            </a>
+        </div>
+        <div class="col-md-3 mb-3">
+            <a href="{% url 'accounts:profile' %}" class="card text-decoration-none">
+                <div class="card-body text-center">
+                    <i class="fas fa-user-edit fa-2x text-purple mb-2"></i>
+                    <h6>Editar Perfil</h6>
+                </div>
+            </a>
+        </div>
+        <div class="col-md-3 mb-3">
+            <a href="{% url 'properties:property_list' %}" class="card text-decoration-none">
+                <div class="card-body text-center">
+                    <i class="fas fa-search fa-2x text-purple mb-2"></i>
+                    <h6>Buscar Propiedades</h6>
+                </div>
+            </a>
+        </div>
+    </div>
+
+    <!-- Recent Properties -->
+    {% if user_properties %}
+    <div class="row">
+        <div class="col-12">
+            <h4 class="text-purple mb-3">Mis Propiedades Recientes</h4>
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Título</th>
+                            <th>Categoría</th>
+                            <th>Precio</th>
+                            <th>Estado</th>
+                            <th>Fecha</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for property in user_properties|slice:":5" %}
+                        <tr>
+                            <td>{{ property.title|truncatechars:30 }}</td>
+                            <td>{{ property.category.name }}</td>
+                            <td class="text-purple fw-bold">${{ property.price|floatformat:0 }}</td>
+                            <td>
+                                <span class="badge status-{{ property.status|lower }}">
+                                    {{ property.get_status_display }}
+                                </span>
+                            </td>
+                            <td>{{ property.created_at|date:"d/m/Y" }}</td>
+                            <td>
+                                <a href="{% url 'properties:property_detail' property.slug %}"
+                                   class="btn btn-sm btn-outline-purple">
+                                    <i class="fas fa-eye"></i>
+                                </a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            <div class="text-center">
+                <a href="{% url 'properties:my_properties' %}" class="btn btn-purple">
+                    Ver Todas Mis Propiedades
+                </a>
+            </div>
+        </div>
+    </div>
+    {% else %}
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-body text-center py-5">
+                    <i class="fas fa-home fa-4x text-muted mb-3"></i>
+                    <h4>No tienes propiedades publicadas</h4>
+                    <p class="text-muted">Comienza a publicar tus propiedades para llegar a más compradores.</p>
+                    {% if user.is_verified %}
+                        <a href="/admin/" class="btn btn-purple">
+                            <i class="fas fa-plus me-2"></i>Publicar Primera Propiedad
+                        </a>
+                    {% else %}
+                        <p class="text-warning">
+                            <i class="fas fa-lock me-2"></i>
+                            Necesitas verificar tu cuenta para publicar propiedades.
+                        </p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- Contact Support -->
+    <div class="row mt-4">
+        <div class="col-12">
+            <div class="card bg-light">
+                <div class="card-body text-center">
+                    <h5>¿Necesitas ayuda?</h5>
+                    <p>Nuestro equipo está disponible para ayudarte</p>
+                    <a href="https://wa.me/573102337052" target="_blank" class="btn btn-success me-2">
+                        <i class="fab fa-whatsapp me-2"></i>WhatsApp Ventas
+                    </a>
+                    <a href="https://wa.me/573178874802" target="_blank" class="btn btn-success">
+                        <i class="fab fa-whatsapp me-2"></i>WhatsApp Soporte
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

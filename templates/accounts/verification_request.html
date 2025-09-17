@@ -1,0 +1,133 @@
+{% extends 'base/base.html' %}
+{% load static %}
+
+{% block title %}Solicitar Verificación - Propty{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header bg-warning text-dark text-center">
+                    <h3>
+                        <i class="fas fa-shield-alt me-2"></i>Verificación de Cuenta
+                    </h3>
+                    <p class="mb-0">Solicita la verificación de tu cuenta para poder publicar propiedades</p>
+                </div>
+                <div class="card-body">
+                    <div class="alert alert-info">
+                        <h5><i class="fas fa-info-circle me-2"></i>¿Por qué verificamos las cuentas?</h5>
+                        <ul class="mb-0">
+                            <li>Garantizamos la seguridad y confiabilidad de nuestra plataforma</li>
+                            <li>Protegemos a compradores y vendedores de posibles fraudes</li>
+                            <li>Mantenemos la calidad de las propiedades publicadas</li>
+                            <li>Cumplimos con regulaciones de bienes raíces</li>
+                        </ul>
+                    </div>
+
+                    <h5 class="text-purple mb-3">Requisitos para la verificación:</h5>
+
+                    {% if user.user_type == 'NATURAL' %}
+                    <div class="card mb-3">
+                        <div class="card-header bg-light">
+                            <h6 class="mb-0">Persona Natural</h6>
+                        </div>
+                        <div class="card-body">
+                            <ul class="list-unstyled">
+                                <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Cédula de ciudadanía o documento de identidad</li>
+                                <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Comprobante de ingresos o declaración de renta</li>
+                                <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Referencias comerciales (opcional)</li>
+                                <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Certificado de tradición de las propiedades a publicar</li>
+                            </ul>
+                        </div>
+                    </div>
+                    {% elif user.user_type == 'JURIDICA' %}
+                    <div class="card mb-3">
+                        <div class="card-header bg-light">
+                            <h6 class="mb-0">Persona Jurídica</h6>
+                        </div>
+                        <div class="card-body">
+                            <ul class="list-unstyled">
+                                <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Certificado de existencia y representación legal</li>
+                                <li class="mb-2"><i class="fas fa-check text-success me-2"></i>RUT actualizado</li>
+                                <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Estados financieros (últimos 2 años)</li>
+                                <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Cédula del representante legal</li>
+                                <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Licencia de construcción (si aplica)</li>
+                                <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Certificados de tradición de las propiedades</li>
+                            </ul>
+                        </div>
+                    </div>
+                    {% endif %}
+
+                    <h5 class="text-purple mb-3">Proceso de verificación:</h5>
+                    <div class="row">
+                        <div class="col-md-3 text-center mb-3">
+                            <div class="p-3 bg-light rounded">
+                                <i class="fas fa-paper-plane fa-2x text-purple mb-2"></i>
+                                <h6>1. Solicitud</h6>
+                                <p class="small">Envías tu solicitud</p>
+                            </div>
+                        </div>
+                        <div class="col-md-3 text-center mb-3">
+                            <div class="p-3 bg-light rounded">
+                                <i class="fas fa-file-alt fa-2x text-purple mb-2"></i>
+                                <h6>2. Documentos</h6>
+                                <p class="small">Nos envías los documentos requeridos</p>
+                            </div>
+                        </div>
+                        <div class="col-md-3 text-center mb-3">
+                            <div class="p-3 bg-light rounded">
+                                <i class="fas fa-search fa-2x text-purple mb-2"></i>
+                                <h6>3. Revisión</h6>
+                                <p class="small">Nuestro equipo revisa tu información</p>
+                            </div>
+                        </div>
+                        <div class="col-md-3 text-center mb-3">
+                            <div class="p-3 bg-light rounded">
+                                <i class="fas fa-check-circle fa-2x text-success mb-2"></i>
+                                <h6>4. Aprobación</h6>
+                                <p class="small">Cuenta verificada y lista</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="alert alert-warning">
+                        <i class="fas fa-clock me-2"></i>
+                        <strong>Tiempo de procesamiento:</strong> 2-5 días hábiles
+                    </div>
+
+                    <!-- Solicitud Form -->
+                    <form method="post" class="mt-4">
+                        {% csrf_token %}
+                        <div class="card">
+                            <div class="card-header bg-purple text-white">
+                                <h6 class="mb-0">Enviar Solicitud de Verificación</h6>
+                            </div>
+                            <div class="card-body">
+                                <p>Al hacer clic en "Solicitar Verificación", nuestro equipo te contactará para coordinar el envío de documentos.</p>
+                                <div class="d-grid">
+                                    <button type="submit" class="btn btn-warning btn-lg">
+                                        <i class="fas fa-shield-alt me-2"></i>Solicitar Verificación
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+
+                    <!-- Contact Info -->
+                    <div class="text-center mt-4">
+                        <h6>¿Tienes preguntas sobre el proceso?</h6>
+                        <p class="text-muted">Nuestro equipo está disponible para ayudarte</p>
+                        <a href="https://wa.me/573102337052" target="_blank" class="btn btn-success me-2">
+                            <i class="fab fa-whatsapp me-2"></i>WhatsApp Ventas
+                        </a>
+                        <a href="https://wa.me/573178874802" target="_blank" class="btn btn-success">
+                            <i class="fab fa-whatsapp me-2"></i>WhatsApp Soporte
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

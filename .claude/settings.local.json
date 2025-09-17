@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(//c/Users/HOME/PycharmProjects/citas_medicas/**)",
+      "Bash(python:*)",
+      "Bash(django-admin startproject:*)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}

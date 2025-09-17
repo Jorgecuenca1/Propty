@@ -1,0 +1,177 @@
+{% extends 'base/base.html' %}
+{% load static %}
+
+{% block title %}Mis Propiedades - Propty{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <!-- Header -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <h2 class="text-purple">
+                <i class="fas fa-home me-2"></i>Mis Propiedades
+            </h2>
+            <p class="lead">Administra todas tus propiedades publicadas</p>
+        </div>
+    </div>
+
+    <!-- Stats -->
+    <div class="row mb-4">
+        <div class="col-md-4">
+            <div class="card bg-light">
+                <div class="card-body text-center">
+                    <h3 class="text-purple">{{ page_obj.paginator.count }}</h3>
+                    <p class="mb-0">Total Propiedades</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Properties List -->
+    {% if page_obj.object_list %}
+        <div class="row">
+            <div class="col-12">
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Imagen</th>
+                                <th>Título</th>
+                                <th>Categoría</th>
+                                <th>Precio</th>
+                                <th>Ciudad</th>
+                                <th>Estado</th>
+                                <th>Fecha</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for property in page_obj %}
+                            <tr>
+                                <td>
+                                    {% if property.get_main_image %}
+                                        <img src="{{ property.get_main_image }}" alt="{{ property.title }}"
+                                             style="width: 60px; height: 60px; object-fit: cover;" class="rounded">
+                                    {% else %}
+                                        <div class="bg-light d-flex align-items-center justify-content-center rounded"
+                                             style="width: 60px; height: 60px;">
+                                            <i class="fas fa-image text-muted"></i>
+                                        </div>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    <strong>{{ property.title|truncatechars:30 }}</strong>
+                                    {% if property.is_featured %}
+                                        <span class="badge bg-warning ms-2">Destacada</span>
+                                    {% endif %}
+                                </td>
+                                <td>{{ property.category.name }}</td>
+                                <td class="text-purple fw-bold">${{ property.price|floatformat:0 }}</td>
+                                <td>{{ property.city }}</td>
+                                <td>
+                                    <span class="badge status-{{ property.status|lower }}">
+                                        {{ property.get_status_display }}
+                                    </span>
+                                </td>
+                                <td>{{ property.created_at|date:"d/m/Y" }}</td>
+                                <td>
+                                    <a href="{% url 'properties:property_detail' property.slug %}"
+                                       class="btn btn-sm btn-outline-purple me-1"
+                                       title="Ver Propiedad">
+                                        <i class="fas fa-eye"></i>
+                                    </a>
+                                    <a href="/admin/properties/property/{{ property.id }}/change/"
+                                       class="btn btn-sm btn-outline-secondary"
+                                       title="Editar">
+                                        <i class="fas fa-edit"></i>
+                                    </a>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Paginación -->
+                {% if page_obj.has_other_pages %}
+                <nav aria-label="Paginación de propiedades" class="mt-4">
+                    <ul class="pagination justify-content-center">
+                        {% if page_obj.has_previous %}
+                            <li class="page-item">
+                                <a class="page-link" href="?page=1">Primera</a>
+                            </li>
+                            <li class="page-item">
+                                <a class="page-link" href="?page={{ page_obj.previous_page_number }}">Anterior</a>
+                            </li>
+                        {% endif %}
+
+                        <li class="page-item active">
+                            <span class="page-link">
+                                Página {{ page_obj.number }} de {{ page_obj.paginator.num_pages }}
+                            </span>
+                        </li>
+
+                        {% if page_obj.has_next %}
+                            <li class="page-item">
+                                <a class="page-link" href="?page={{ page_obj.next_page_number }}">Siguiente</a>
+                            </li>
+                            <li class="page-item">
+                                <a class="page-link" href="?page={{ page_obj.paginator.num_pages }}">Última</a>
+                            </li>
+                        {% endif %}
+                    </ul>
+                </nav>
+                {% endif %}
+            </div>
+        </div>
+    {% else %}
+        <div class="row">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-body text-center py-5">
+                        <i class="fas fa-home fa-4x text-muted mb-3"></i>
+                        <h4>No tienes propiedades publicadas</h4>
+                        <p class="text-muted">Comienza a publicar tus propiedades para llegar a más compradores.</p>
+                        {% if user.is_verified %}
+                            <a href="/admin/properties/property/add/" class="btn btn-purple">
+                                <i class="fas fa-plus me-2"></i>Publicar Primera Propiedad
+                            </a>
+                        {% else %}
+                            <div class="alert alert-warning">
+                                <i class="fas fa-lock me-2"></i>
+                                Necesitas verificar tu cuenta para publicar propiedades.
+                                <br>
+                                <a href="{% url 'accounts:verification_request' %}" class="alert-link">
+                                    Solicitar verificación aquí
+                                </a>
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    {% endif %}
+
+    <!-- Quick Actions -->
+    <div class="row mt-4">
+        <div class="col-12">
+            <div class="card bg-light">
+                <div class="card-body text-center">
+                    <h5>Acciones Rápidas</h5>
+                    {% if user.is_verified %}
+                        <a href="/admin/properties/property/add/" class="btn btn-purple me-2">
+                            <i class="fas fa-plus me-2"></i>Nueva Propiedad
+                        </a>
+                    {% endif %}
+                    <a href="{% url 'dashboard' %}" class="btn btn-outline-purple me-2">
+                        <i class="fas fa-tachometer-alt me-2"></i>Dashboard
+                    </a>
+                    <a href="{% url 'properties:property_inquiries' %}" class="btn btn-outline-purple">
+                        <i class="fas fa-envelope me-2"></i>Ver Consultas
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
